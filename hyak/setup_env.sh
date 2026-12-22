@@ -3,8 +3,8 @@
 # `module` only works on compute nodes, so first get one (a GPU node, so the last line can check CUDA):
 #   salloc --account=stf --partition=ckpt-g2 --gpus=1 --cpus-per-task=4 --mem=16G --time=1:00:00
 #   bash hyak/setup_env.sh
-# The env goes in home (10 GB quota; torch with CUDA takes about 5-7 GB). Not /gscratch/stf: on Dec 14 2026
-# it was at 98% of its disk and 100% of its file quota. Not scrubbed: its 21-day purge can break an env.
+# The env goes in home (10 GB quota; torch with CUDA takes about 5-7 GB). Not scrubbed: its
+# 21-day purge can break an env.
 # Download caches go to scrubbed so they don't eat the home quota.
 set -euo pipefail
 ENV=$HOME/envs/lunar

@@ -1,0 +1,67 @@
+{
+  "members": [
+    "ours",
+    "asaf",
+    "asaf_sub"
+  ],
+  "weights": {
+    "415": [
+      0.18712366889990337,
+      0.7,
+      0.11287633110009669
+    ],
+    "58": [
+      0.3023801892426292,
+      0.6,
+      0.0976198107573708
+    ]
+  },
+  "note": "asaf: his network on the inputs it was trained with. asaf_sub: the same network with the two slab-loss channels averaged over subpixel receivers. weights = (1 - share) * first blend + share * asaf",
+  "share": {
+    "415": 0.7,
+    "58": 0.6
+  },
+  "first_blend": {
+    "members": [
+      "ours",
+      "asaf"
+    ],
+    "weights": {
+      "415": [
+        0.6237455629996778,
+        0.37625443700032224
+      ],
+      "58": [
+        0.755950473106573,
+        0.244049526893427
+      ]
+    },
+    "fit": {
+      "split": "val",
+      "samples": 2330,
+      "terrains": 680,
+      "rmse": {
+        "ours": [
+          2.1413978792656225,
+          2.400688778848709
+        ],
+        "asaf": [
+          2.163136910128735,
+          2.4583550690829328
+        ],
+        "plain mean": [
+          2.130222538736915,
+          2.401367062251211
+        ],
+        "fitted blend": [
+          2.128863131224035,
+          2.3938890363295524
+        ],
+        "fitted blend, 5-fold CV": [
+          2.1288897520886536,
+          2.393911823336891
+        ]
+      }
+    }
+  }
+}
