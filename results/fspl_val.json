@@ -1,0 +1,28 @@
+{
+  "model": "fspl",
+  "split": "val",
+  "samples": 2330,
+  "per_band": {
+    "415": {
+      "rmse_db_masked": 10.686345134332736,
+      "rmse_db_masked_direct": 10.686345182950847,
+      "bias_db": -4.945706264604693,
+      "per_map_rmse_median": 9.325882009582894,
+      "per_map_rmse_worst": 23.61493231666877,
+      "worst_map_index": 1736,
+      "valid_pixels": 151537682,
+      "worst_map_sample_id": "04967_00"
+    },
+    "58": {
+      "rmse_db_masked": 17.553697244154804,
+      "rmse_db_masked_direct": 17.553697192061072,
+      "bias_db": -6.9236304263518935,
+      "per_map_rmse_median": 16.44256799618178,
+      "per_map_rmse_worst": 41.216633232942144,
+      "worst_map_index": 280,
+      "valid_pixels": 135926253,
+      "worst_map_sample_id": "00453_31"
+    }
+  },
+  "combined_rmse_db_masked": 14.12002118924377
+}

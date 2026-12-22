@@ -1,0 +1,41 @@
+{
+  "per_band": {
+    "415": {
+      "rmse_db_masked": 3.1014079159147654,
+      "rmse_db_masked_direct": 3.101407928099753,
+      "bias_db": 0.12454509870483543,
+      "per_map_rmse_median": 2.7251338844860866,
+      "per_map_rmse_worst": 8.371683314383846,
+      "worst_map_index": 1604,
+      "valid_pixels": 151537682
+    },
+    "58": {
+      "rmse_db_masked": 3.623608720279259,
+      "rmse_db_masked_direct": 3.6236086992256116,
+      "bias_db": 0.18101097710929048,
+      "per_map_rmse_median": 3.1955134941030217,
+      "per_map_rmse_worst": 13.583817497937067,
+      "worst_map_index": 1266,
+      "valid_pixels": 135926253
+    }
+  },
+  "combined_rmse_db_masked": 3.362508318097012,
+  "run": "full_unet",
+  "config": {
+    "inputs": "physics",
+    "residual": true,
+    "attention": "",
+    "width": 16,
+    "epochs": 20,
+    "batch": 16,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "warmup": 200,
+    "train_cache": "data/physics_full/train",
+    "val_maps": 300,
+    "workers": 4,
+    "device": "mps",
+    "seed": 0,
+    "overfit": 0
+  }
+}

@@ -1,0 +1,8 @@
+{
+ "model": "final blend, train-only members (f_w64_e60_ema, cnn_K2_LAP on fixed and on averaged slab inputs)",
+ "weights": "build/final_fixed/work/Iron-Jobes_code/weights/blend.json",
+ "split": "val",
+ "samples": 2330,
+ "per_band": {"415": {"rmse_db_masked": 2.1141}, "58": {"rmse_db_masked": 2.3800}},
+ "source": "scripts/score_final_val.py outputs/blend_44395991/ours outputs/blend_44395991/asaf (outputs/final_val_score.txt)"
+}

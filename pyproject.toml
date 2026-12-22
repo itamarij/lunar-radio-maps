@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lunar-pathloss"
+version = "0.1.0"
+description = "Pathloss radio map prediction on lunar terrain (ICASSP 2027 Grand Challenge)"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+include = ["lunar*"]

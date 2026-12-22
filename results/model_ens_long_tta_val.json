@@ -1,0 +1,65 @@
+{
+  "per_band": {
+    "415": {
+      "rmse_db_masked": 2.345323727299074,
+      "rmse_db_masked_direct": 2.3453237508718012,
+      "bias_db": -0.002152675089501743,
+      "per_map_rmse_median": 2.183584083533985,
+      "per_map_rmse_worst": 3.9666573883142844,
+      "worst_map_index": 204,
+      "valid_pixels": 19515599
+    },
+    "58": {
+      "rmse_db_masked": 2.609238652599576,
+      "rmse_db_masked_direct": 2.6092386254063427,
+      "bias_db": -0.02077470090651077,
+      "per_map_rmse_median": 2.5890770573562003,
+      "per_map_rmse_worst": 4.49286065534394,
+      "worst_map_index": 24,
+      "valid_pixels": 17607175
+    }
+  },
+  "combined_rmse_db_masked": 2.4772811899493252,
+  "run": "ens_long",
+  "config": {
+    "inputs": "physics",
+    "residual": true,
+    "cache": "data/physics_rt31",
+    "attention": "",
+    "width": 16,
+    "widths": "",
+    "band_weights": "equal",
+    "drop": "lit_q0,lit_q1,lit_q2,lit_q3,log1p_edge_dist",
+    "smooth": false,
+    "noise_weight": 0.0,
+    "aux_mask": 0.0,
+    "aspp": false,
+    "zero": "",
+    "grad_loss": 0.0,
+    "train_maps": 0,
+    "epochs": 30,
+    "batch": 16,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "warmup": 200,
+    "ema": 0.0,
+    "train_cache": "data/physics_rt31/train",
+    "train_on_val": false,
+    "val_maps": 300,
+    "workers": 4,
+    "device": "mps",
+    "seed": 0,
+    "overfit": 0
+  },
+  "members": [
+    "x_long",
+    "x_long_s1",
+    "x_long_grad"
+  ],
+  "tta": true,
+  "base": {
+    "415": 2.963927551685371,
+    "58": 3.2238863347194946
+  },
+  "score_vs_base": 1.6006348890277597
+}

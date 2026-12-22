@@ -1,0 +1,140 @@
+{
+  "val_maps": 100,
+  "args": {
+    "train_maps": 150,
+    "pixels": 4096,
+    "val_maps": 100,
+    "seed": 0,
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "block": 16,
+    "src_h": 0.5,
+    "subpixel": 1,
+    "device": "mps",
+    "cache_dir": "runs/raytrace_cache",
+    "name": "rt_base"
+  },
+  "physics_ms_per_map": {
+    "median": 961.3033533096313,
+    "max": 1073.456048965454
+  },
+  "variants": {
+    "fspl": {
+      "per_band": {
+        "415": {
+          "rmse_db_masked": 11.033685161236635,
+          "rmse_db_masked_direct": 11.033684539792109,
+          "bias_db": -5.061998375685157,
+          "per_map_rmse_median": 8.851077333831347,
+          "per_map_rmse_worst": 21.730171772118435,
+          "worst_map_index": 34,
+          "valid_pixels": 6490797
+        },
+        "58": {
+          "rmse_db_masked": 16.726543749263033,
+          "rmse_db_masked_direct": 16.726543803353323,
+          "bias_db": -6.243893080677714,
+          "per_map_rmse_median": 14.780096754833671,
+          "per_map_rmse_worst": 37.9946368751191,
+          "worst_map_index": 85,
+          "valid_pixels": 5722426
+        }
+      },
+      "combined_rmse_db_masked": 13.880114455249835
+    },
+    "los_formula": {
+      "per_band": {
+        "415": {
+          "rmse_db_masked": 3.9569271951824874,
+          "rmse_db_masked_direct": 3.9569272036587986,
+          "bias_db": -0.020941824518787764,
+          "per_map_rmse_median": 3.411018248040285,
+          "per_map_rmse_worst": 9.781054946184115,
+          "worst_map_index": 30,
+          "valid_pixels": 6490797
+        },
+        "58": {
+          "rmse_db_masked": 4.61841382375845,
+          "rmse_db_masked_direct": 4.618413852370756,
+          "bias_db": 0.008924810112283644,
+          "per_map_rmse_median": 4.151644638104895,
+          "per_map_rmse_worst": 13.218724443199196,
+          "worst_map_index": 30,
+          "valid_pixels": 5722426
+        }
+      },
+      "combined_rmse_db_masked": 4.287670509470469
+    },
+    "physics_unfitted": {
+      "per_band": {
+        "415": {
+          "rmse_db_masked": 5.0328672010186,
+          "rmse_db_masked_direct": 5.032867114997721,
+          "bias_db": -0.5109092321493253,
+          "per_map_rmse_median": 4.2372892711178665,
+          "per_map_rmse_worst": 13.676078892745439,
+          "worst_map_index": 30,
+          "valid_pixels": 6490797
+        },
+        "58": {
+          "rmse_db_masked": 5.107056033715725,
+          "rmse_db_masked_direct": 5.107055981639501,
+          "bias_db": -0.9717288781997151,
+          "per_map_rmse_median": 4.526810333984177,
+          "per_map_rmse_worst": 15.59430868610627,
+          "worst_map_index": 30,
+          "valid_pixels": 5722426
+        }
+      },
+      "combined_rmse_db_masked": 5.069961617367163
+    },
+    "physics_fit": {
+      "per_band": {
+        "415": {
+          "rmse_db_masked": 4.066728448753922,
+          "rmse_db_masked_direct": 4.066728450706796,
+          "bias_db": 0.030645318086825257,
+          "per_map_rmse_median": 3.294323982170921,
+          "per_map_rmse_worst": 10.465681360437214,
+          "worst_map_index": 30,
+          "valid_pixels": 6490797
+        },
+        "58": {
+          "rmse_db_masked": 4.861993440527628,
+          "rmse_db_masked_direct": 4.861993464948795,
+          "bias_db": 0.2766048842863818,
+          "per_map_rmse_median": 4.263839117269824,
+          "per_map_rmse_worst": 15.008369086116678,
+          "worst_map_index": 30,
+          "valid_pixels": 5722426
+        }
+      },
+      "combined_rmse_db_masked": 4.4643609446407755
+    },
+    "physics_fit_terms": {
+      "per_band": {
+        "415": {
+          "rmse_db_masked": 3.8123668743733283,
+          "rmse_db_masked_direct": 3.812366843505484,
+          "bias_db": 0.051371042528945116,
+          "per_map_rmse_median": 3.2219161298614605,
+          "per_map_rmse_worst": 9.805370013312507,
+          "worst_map_index": 30,
+          "valid_pixels": 6490797
+        },
+        "58": {
+          "rmse_db_masked": 4.35604534979911,
+          "rmse_db_masked_direct": 4.356045333003343,
+          "bias_db": 0.232089935644589,
+          "per_map_rmse_median": 3.8805778515397558,
+          "per_map_rmse_worst": 13.452717228200013,
+          "worst_map_index": 30,
+          "valid_pixels": 5722426
+        }
+      },
+      "combined_rmse_db_masked": 4.084206112086219
+    }
+  }
+}

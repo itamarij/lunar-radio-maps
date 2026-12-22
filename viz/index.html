@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio shadows on the Moon</title>
+<meta name="claude:search" content="An interactive 3D explainer of how radio signals fall across a patch of lunar terrain. Step through three chapters: rays testing line of sight, a physics model refined by two neural networks, and a transmitter walking across 51 positions with a model-versus-simulation slider. Dark scene with grey terrain and glowing white, orange, magenta and violet signal light. Also a radio map, pathloss visualization, ray tracing demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07070b;--ink:#ece9f2;--mute:#a49eb3;--line:rgba(255,255,255,.12);--glass:rgba(13,11,21,.76);--hot:#ffb15c;--aqua:#21ebdb;--mag:#ff40a8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow:hidden}
+canvas#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(22px,2.6vw,32px)}
+h2{font-size:clamp(24px,2.4vw,34px);margin:4px 0 10px}
+button{font:inherit;color:var(--ink);background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{background:rgba(255,255,255,.13)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+button.on{background:rgba(255,177,92,.18);border-color:rgba(255,177,92,.6)}
+button.primary{background:#f4efe6;color:#120d18;border-color:#f4efe6;font-weight:600}
+button.primary:hover{background:#fff}
+button:disabled{opacity:.35;cursor:default}
+header{position:fixed;top:16px;left:20px;right:20px;display:flex;gap:16px;align-items:flex-start;justify-content:space-between;pointer-events:none}
+header>*{pointer-events:auto}
+header p{margin:6px 0 0;color:var(--mute);font-size:14px}
+#panel{position:fixed;left:20px;bottom:20px;width:min(420px,calc(100% - 40px));background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;padding:18px 20px 16px;max-height:calc(100% - 120px);overflow:auto}
+#chap{color:var(--hot);font-size:14px;font-weight:500}
+#body{margin:0;color:#d9d4e3}
+#body p{margin:0 0 8px}
+#note{margin:6px 0 0;color:var(--mute);font-size:13px}
+#tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#tools:empty{display:none}
+#stats{margin-top:12px;display:grid;gap:6px}
+#stats:empty{display:none}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.4em;white-space:nowrap;gap:10px;align-items:center;font-size:14px;color:var(--mute);transition:color .4s}
+.bar i{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.18);transition:width .9s cubic-bezier(.3,.7,.2,1),background .4s}
+.bar b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.bar.now{color:var(--ink)}
+.bar.now i{background:var(--hot)}
+.bar.off{opacity:.25}
+#read{margin-top:10px;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+#read:empty{display:none}
+#nav{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+#dots{display:flex;gap:5px;flex:1;flex-wrap:wrap;justify-content:center}
+#dots span{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.22)}
+#dots span.gap{margin-left:7px}
+#dots span.now{background:var(--hot);transform:scale(1.35)}
+#legend{position:fixed;right:20px;bottom:20px;width:300px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--mute);transition:opacity .5s}
+#legend.hide{opacity:0;pointer-events:none}
+#legend .ramp{height:12px;border-radius:6px;margin:8px 0 4px}
+#legend .ticks{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+#legend .sw{display:flex;align-items:center;gap:8px;margin-top:6px;color:var(--ink)}
+#legend .sw i{width:28px;height:10px;border-radius:5px}
+#strip{position:fixed;right:20px;bottom:170px;width:min(520px,calc(100% - 480px));height:170px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px;transition:opacity .6s,transform .6s;overflow:hidden}
+#strip.hide{opacity:0;transform:translateY(20px);pointer-events:none}
+#strip canvas{width:100%;height:100%;display:block}
+#wipe{position:fixed;left:50%;transform:translateX(-50%);top:84px;width:min(560px,calc(100% - 40px));display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:6px 14px;font-size:14px;transition:opacity .5s}
+#wipe.hide{opacity:0;pointer-events:none}
+#wipe input{width:100%;accent-color:#cfe8ff;height:44px}
+#tip{position:fixed;pointer-events:none;background:rgba(8,7,14,.88);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:13px;white-space:nowrap;transform:translate(14px,-130%);display:none;font-variant-numeric:tabular-nums}
+#about{position:relative}
+#about summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--glass);font-size:14px}
+#about summary::-webkit-details-marker{display:none}
+#about div{position:absolute;right:0;top:52px;width:min(440px,calc(100vw - 40px));max-height:70vh;overflow:auto;background:rgba(13,11,21,.95);border:1px solid var(--line);border-radius:14px;padding:6px 18px 14px;font-size:14px;color:#d9d4e3}
+#about h3{font:600 15px "Space Grotesk",Inter,sans-serif;margin:14px 0 4px;color:var(--ink)}
+#about p{margin:0 0 6px}
+#about a{color:var(--hot)}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);color:var(--mute);font-size:15px;transition:opacity .8s}
+#load.done{opacity:0;pointer-events:none}
+#load b{display:block;font:600 22px "Space Grotesk",Inter,sans-serif;color:var(--ink);margin-bottom:6px;text-align:center}
+@media(max-width:900px){
+  #strip{left:20px;right:20px;width:auto;top:96px;bottom:auto;height:130px}
+  #legend{display:none}
+  #wipe{top:auto;bottom:calc(min(46vh,420px) + 30px)}
+}
+@media(max-width:600px){
+  header p{display:none}
+  #panel{left:10px;right:10px;bottom:10px;width:auto;max-height:46vh;padding:14px 16px 12px}
+  h2{font-size:22px}
+  #body{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="3D view of lunar terrain lit by a radio transmitter"></canvas>
+
+<header>
+  <div>
+    <h1>Radio shadows on the Moon</h1>
+    <p>One 256 m patch of lunar terrain, 415 MHz, from the ICASSP 2027 Lunar Pathloss Challenge</p>
+  </div>
+  <details id="about">
+    <summary>About this view</summary>
+    <div>
+      <h3>The terrain</h3>
+      <p>Validation terrain 2977: 256 m by 256 m at 1 m per pixel. Heights are stretched <span id="vz">2</span> times and the tile's overall tilt is removed, so the bumps are visible. Neither change alters which points can see each other.</p>
+      <p>The grey shading comes from a low sun and a light at the transmitter. It shows the shape of the ground, not signal.</p>
+      <h3>The light</h3>
+      <p>Colour and glow show path loss at 415 MHz for a receiver 1 m above the ground. White-hot is the strongest signal, violet the weakest.</p>
+      <p>The bright rims mark where the line of sight to the transmitter is cut, taken from our physics code's visibility test. They show geometry, not an extra measured quantity.</p>
+      <h3>The rays</h3>
+      <p>Each ray is a real line-of-sight test, run in your browser against the heightmap, from the antenna to a point 1 m above the ground. The organizers' simulator traces 4 billion rays per transmitter with reflections and scattering. These rays only show what is visible.</p>
+      <h3>The model</h3>
+      <p id="modelnote">The final blend from our competition entry: two U-Nets that each correct a physics map. Neither trained on this terrain.</p>
+      <p>Errors are root-mean-square differences in dB from the simulation, over the pixels the simulator sampled.</p>
+      <h3>Credit</h3>
+      <p>Data: the First Lunar Pathloss Radio Map Prediction Challenge dataset (ICASSP 2027 Grand Challenge), CC BY 4.0. Simulated with Sionna RT.</p>
+    </div>
+  </details>
+</header>
+
+<section id="panel" aria-live="polite">
+  <div id="chap">Chapter 1 of 3 · Line of sight</div>
+  <h2 id="title">Loading</h2>
+  <div id="body"></div>
+  <div id="stats"></div>
+  <div id="read"></div>
+  <div id="tools"></div>
+  <nav id="nav">
+    <button id="back" aria-label="Previous step">Back</button>
+    <div id="dots" aria-hidden="true"></div>
+    <button id="next" class="primary" aria-label="Next step">Next</button>
+  </nav>
+</section>
+
+<div id="strip" class="hide"><canvas id="prof" aria-label="Height profile along the ray"></canvas></div>
+
+<div id="wipe" class="hide">
+  <span>Model</span>
+  <input id="wipeIn" type="range" min="0" max="1000" value="500" aria-label="Seam between model and simulation">
+  <span>Simulation</span>
+</div>
+
+<div id="legend">
+  <div id="legMap">
+    <div>Path loss, dB. Lower means stronger signal.</div>
+    <div class="ramp" id="rampBar"></div>
+    <div class="ticks"><span>110</span><span>90</span><span>70</span><span>50</span></div>
+  </div>
+  <div id="legCorr" hidden>
+    <div id="legCorrTitle">The networks' change to our physics</div>
+    <div class="sw"><i style="background:var(--aqua)"></i><span id="legA">Signal made stronger</span></div>
+    <div class="sw"><i style="background:var(--mag)"></i><span id="legM">Signal made weaker</span></div>
+    <div style="margin-top:6px">Brighter means a bigger change, up to 8 dB and more.</div>
+  </div>
+</div>
+
+<div id="tip"></div>
+
+<div id="load"><div><b>Radio shadows on the Moon</b><span id="loadTxt">Loading terrain data</span></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

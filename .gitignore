@@ -1,0 +1,36 @@
+# Dataset (9 GB, CC BY 4.0, download from Kaggle)
+data/
+# ...but keep the small slice the visualization page loads
+!viz/data/
+
+# Official challenge repo, kept for reference only
+reference/
+
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Training outputs and model weights (publish weights via GitHub Releases instead)
+runs/
+*.pt
+*.pth
+*.ckpt
+
+# Large generated arrays
+*.npy
+*.npz
+
+# macOS
+.DS_Store
+slurm-*.out
+
+# run_submission.py outputs
+outputs/
+
+# Submission packages and compiled code
+build/
+*.so

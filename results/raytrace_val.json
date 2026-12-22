@@ -1,0 +1,143 @@
+{
+  "val_maps": 2330,
+  "args": {
+    "train_maps": 300,
+    "pixels": 4096,
+    "val_maps": 0,
+    "seed": 0,
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "tx_frame": "scale256",
+    "block": 16,
+    "src_h": 0.5,
+    "subpixel": 3,
+    "tx_thru": true,
+    "offset_terms": true,
+    "device": "mps",
+    "cache_dir": "runs/raytrace_cache",
+    "name": "raytrace"
+  },
+  "physics_ms_per_map": {
+    "median": 2118.258476257324,
+    "max": 2409.6200466156006
+  },
+  "variants": {
+    "fspl": {
+      "per_band": {
+        "415": {
+          "rmse_db_masked": 10.69276545400873,
+          "rmse_db_masked_direct": 10.692764762992264,
+          "bias_db": -4.9596997542761025,
+          "per_map_rmse_median": 9.332817923316053,
+          "per_map_rmse_worst": 23.650575658421104,
+          "worst_map_index": 1736,
+          "valid_pixels": 151537682
+        },
+        "58": {
+          "rmse_db_masked": 17.55954687320664,
+          "rmse_db_masked_direct": 17.55954676326122,
+          "bias_db": -6.937693827795393,
+          "per_map_rmse_median": 16.4535439853284,
+          "per_map_rmse_worst": 41.304683912420096,
+          "worst_map_index": 280,
+          "valid_pixels": 135926253
+        }
+      },
+      "combined_rmse_db_masked": 14.126156163607686
+    },
+    "los_formula": {
+      "per_band": {
+        "415": {
+          "rmse_db_masked": 3.7781575750209835,
+          "rmse_db_masked_direct": 3.7781575610399796,
+          "bias_db": 0.02026118480065398,
+          "per_map_rmse_median": 3.38371096068987,
+          "per_map_rmse_worst": 10.620674445389565,
+          "worst_map_index": 1604,
+          "valid_pixels": 151537682
+        },
+        "58": {
+          "rmse_db_masked": 4.677299424834239,
+          "rmse_db_masked_direct": 4.677299423669944,
+          "bias_db": 0.0020816399960594265,
+          "per_map_rmse_median": 4.275511277733666,
+          "per_map_rmse_worst": 14.495540969788221,
+          "worst_map_index": 1266,
+          "valid_pixels": 135926253
+        }
+      },
+      "combined_rmse_db_masked": 4.227728499927611
+    },
+    "physics_unfitted": {
+      "per_band": {
+        "415": {
+          "rmse_db_masked": 3.5905230305134097,
+          "rmse_db_masked_direct": 3.5905230295809045,
+          "bias_db": -0.8185081242969765,
+          "per_map_rmse_median": 3.4329955429128765,
+          "per_map_rmse_worst": 7.60304078389739,
+          "worst_map_index": 845,
+          "valid_pixels": 151537682
+        },
+        "58": {
+          "rmse_db_masked": 4.04356086866152,
+          "rmse_db_masked_direct": 4.043560855846823,
+          "bias_db": -1.2815412527032295,
+          "per_map_rmse_median": 3.9939927489569147,
+          "per_map_rmse_worst": 40.754380272842404,
+          "worst_map_index": 280,
+          "valid_pixels": 135926253
+        }
+      },
+      "combined_rmse_db_masked": 3.817041949587465
+    },
+    "physics_fit": {
+      "per_band": {
+        "415": {
+          "rmse_db_masked": 3.231478027392132,
+          "rmse_db_masked_direct": 3.2314780360729007,
+          "bias_db": -0.05342685367739858,
+          "per_map_rmse_median": 3.0441156166663954,
+          "per_map_rmse_worst": 6.5227931458161486,
+          "worst_map_index": 1656,
+          "valid_pixels": 151537682
+        },
+        "58": {
+          "rmse_db_masked": 3.733515584870448,
+          "rmse_db_masked_direct": 3.733515559252721,
+          "bias_db": -0.07762081666283177,
+          "per_map_rmse_median": 3.71546521417869,
+          "per_map_rmse_worst": 6.988411935819917,
+          "worst_map_index": 280,
+          "valid_pixels": 135926253
+        }
+      },
+      "combined_rmse_db_masked": 3.48249680613129
+    },
+    "physics_fit_terms": {
+      "per_band": {
+        "415": {
+          "rmse_db_masked": 3.133884216881851,
+          "rmse_db_masked_direct": 3.133884207529688,
+          "bias_db": -0.033737889777686256,
+          "per_map_rmse_median": 2.9682032076901255,
+          "per_map_rmse_worst": 6.191889589841321,
+          "worst_map_index": 861,
+          "valid_pixels": 151537682
+        },
+        "58": {
+          "rmse_db_masked": 3.510797854806006,
+          "rmse_db_masked_direct": 3.510797859623032,
+          "bias_db": -0.07088913181727459,
+          "per_map_rmse_median": 3.488269978210751,
+          "per_map_rmse_worst": 7.12899216626181,
+          "worst_map_index": 2231,
+          "valid_pixels": 135926253
+        }
+      },
+      "combined_rmse_db_masked": 3.3223410358439285
+    }
+  }
+}

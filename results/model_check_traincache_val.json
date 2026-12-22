@@ -1,0 +1,41 @@
+{
+  "per_band": {
+    "415": {
+      "rmse_db_masked": 3.778231079644997,
+      "rmse_db_masked_direct": 3.7782310871943574,
+      "bias_db": 0.03619752641448271,
+      "per_map_rmse_median": 3.3850651917632875,
+      "per_map_rmse_worst": 10.619654228305182,
+      "worst_map_index": 1604,
+      "valid_pixels": 151537682
+    },
+    "58": {
+      "rmse_db_masked": 4.677338716924314,
+      "rmse_db_masked_direct": 4.6773387116688765,
+      "bias_db": -0.01706252138607493,
+      "per_map_rmse_median": 4.274630953951146,
+      "per_map_rmse_worst": 14.504664537545262,
+      "worst_map_index": 1266,
+      "valid_pixels": 135926253
+    }
+  },
+  "combined_rmse_db_masked": 4.227784898284655,
+  "run": "check_traincache",
+  "config": {
+    "inputs": "physics",
+    "residual": true,
+    "attention": "",
+    "width": 16,
+    "epochs": 2,
+    "batch": 16,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "warmup": 200,
+    "train_cache": "/private/tmp/claude-501/s/065783854300/scratchpad/cache_test/train",
+    "val_maps": 300,
+    "workers": 0,
+    "device": "mps",
+    "seed": 0,
+    "overfit": 8
+  }
+}
