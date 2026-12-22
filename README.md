@@ -60,6 +60,7 @@ python reference/lunar-radiomap-challenge/final_submission/run_submission.py --s
 ```
 
 Use `--device mps` on a Mac.
+An M3 Pro takes about 1.5 seconds per map, so the script will say it is over the 500 ms limit.
 The validation score this prints is flattering, because `final_w64_e40.pt` trained on the validation maps.
 Add `--opt models=weights/f_w64_e60_ema.pt` for a fair one.
 
